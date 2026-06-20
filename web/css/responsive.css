@@ -1,0 +1,577 @@
+@charset "utf-8";
+/* ============================================
+   响应式设计 - 在线答题平台
+   ============================================ */
+
+/* ============================================
+   全局响应式基础样式
+   ============================================ */
+* {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ECharts 图表自适应 */
+.echarts-container,
+.chart-container,
+#main,
+.mainChart,
+[class*="chart"] {
+    width: 100% !important;
+    min-width: 0;
+}
+
+/* ============================================
+   手机端适配 (max-width: 768px)
+   ============================================ */
+@media screen and (max-width: 768px) {
+
+    /* --- 全局通用 --- */
+    body {
+        min-width: auto !important;
+        overflow-x: hidden;
+    }
+
+    /* --- 登录页面 --- */
+    .logintop {
+        height: 40px;
+    }
+    .logintop span {
+        font-size: 12px;
+        line-height: 40px;
+        text-indent: 30px;
+    }
+    .loginbody {
+        height: auto;
+        min-height: 300px;
+        padding: 10px 0;
+    }
+    .systemlogo {
+        height: 50px;
+        margin-top: 30px;
+        background-size: 60% auto;
+    }
+    .loginbox {
+        width: 90% !important;
+        max-width: 400px;
+        height: auto;
+        min-height: 200px;
+        margin: 15px auto 0;
+        background-size: 100% auto;
+    }
+    .loginbox ul {
+        margin-top: 40px;
+        margin-left: 20px;
+        margin-right: 20px;
+        padding: 0;
+    }
+    .loginuser,
+    .loginpwd {
+        width: 100% !important;
+        max-width: 280px;
+        height: 40px;
+        font-size: 13px;
+    }
+    .loginbtn {
+        width: 80px;
+        height: 32px;
+        font-size: 13px;
+        line-height: 32px;
+        margin-right: 5px;
+    }
+    .loginbm {
+        height: 35px;
+        line-height: 35px;
+        font-size: 11px;
+        position: relative;
+    }
+
+    /* --- 头部栏 --- */
+    .head {
+        height: 50px;
+        position: relative;
+    }
+    .head .headL {
+        width: auto;
+        height: 50px;
+    }
+    .head .headR {
+        width: auto;
+        height: 50px;
+        margin-right: 5px;
+        position: absolute;
+        right: 0;
+        top: 0;
+    }
+    .head .headR a {
+        padding: 0 8px;
+        font-size: 12px;
+    }
+    .user {
+        margin-top: -25px;
+        margin-right: 5px;
+        font-size: 11px;
+        max-width: 160px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .user span {
+        font-size: 11px;
+        padding-left: 25px;
+    }
+
+    /* --- 汉堡菜单按钮 --- */
+    .mobile-menu-btn {
+        display: block !important;
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 32px;
+        height: 32px;
+        cursor: pointer;
+        z-index: 9999;
+        background: rgba(255,255,255,0.2);
+        border-radius: 4px;
+        text-align: center;
+        line-height: 32px;
+    }
+    .mobile-menu-btn .hamburger {
+        display: block;
+        width: 18px;
+        height: 2px;
+        background: #fff;
+        margin: 7px auto 0;
+        position: relative;
+        transition: all 0.3s;
+    }
+    .mobile-menu-btn .hamburger::before,
+    .mobile-menu-btn .hamburger::after {
+        content: '';
+        display: block;
+        width: 18px;
+        height: 2px;
+        background: #fff;
+        position: absolute;
+        left: 0;
+        transition: all 0.3s;
+    }
+    .mobile-menu-btn .hamburger::before {
+        top: -6px;
+    }
+    .mobile-menu-btn .hamburger::after {
+        top: 6px;
+    }
+    .mobile-menu-btn.active .hamburger {
+        background: transparent;
+    }
+    .mobile-menu-btn.active .hamburger::before {
+        top: 0;
+        transform: rotate(45deg);
+    }
+    .mobile-menu-btn.active .hamburger::after {
+        top: 0;
+        transform: rotate(-45deg);
+    }
+
+    /* --- 左侧菜单（移动端默认隐藏）--- */
+    /* 仅在非 frameset 布局中生效 */
+    body:not(.frameset-body) .container {
+        position: fixed !important;
+        left: -220px !important;
+        top: 0;
+        width: 220px;
+        height: 100vh;
+        z-index: 10000;
+        transition: left 0.3s ease;
+        background-color: #f2f2f2;
+        overflow-y: auto;
+    }
+    body:not(.frameset-body) .container.menu-open {
+        left: 0 !important;
+    }
+    .leftsidebar_box {
+        width: 220px;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    /* --- 遮罩层 --- */
+    .mobile-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 9999;
+    }
+    .mobile-overlay.active {
+        display: block;
+    }
+
+    /* --- 主内容区域 --- */
+    .main {
+        padding: 5px;
+    }
+    .buttonBox {
+        width: 45% !important;
+        margin: 20px 0 0 15px !important;
+        float: none;
+    }
+    button {
+        height: 60px;
+        font-size: 13px;
+    }
+    #contentBox {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px;
+    }
+
+    /* --- 答题页面 --- */
+    .test_main {
+        width: 100% !important;
+        margin: 5px auto 0;
+    }
+    .nr_left {
+        width: 100% !important;
+        float: none;
+    }
+    .nr_right {
+        width: 100% !important;
+        float: none;
+        margin-top: 10px;
+    }
+    .rt_nr1 {
+        position: static;
+        width: 100% !important;
+    }
+    .rt_content {
+        width: 100% !important;
+        height: auto;
+    }
+
+    /* 答题卡横向排列 */
+    .answerSheet ul {
+        padding: 10px;
+        text-align: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    .answerSheet li {
+        display: inline-block;
+        margin-bottom: 5px;
+        height: 28px;
+        width: 28px;
+        line-height: 28px;
+        font-size: 12px;
+    }
+
+    /* 题目区域 */
+    .test_title {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100% !important;
+        height: 40px;
+        line-height: 40px;
+        z-index: 1000;
+    }
+    .test_title p {
+        padding: 0 10px;
+        font-size: 12px;
+    }
+    .test_title font input {
+        width: 70px;
+        height: 40px;
+        font-size: 14px;
+    }
+    .test_content_title {
+        height: 40px;
+        line-height: 40px;
+        font-size: 13px;
+    }
+    .test_content_title h2 {
+        font-size: 14px;
+        padding: 0 15px;
+    }
+    .test_content_title p {
+        font-size: 12px;
+        padding: 0 8px;
+        height: 30px;
+        line-height: 30px;
+    }
+    .test_content_nr_tt {
+        width: 92%;
+        line-height: 28px;
+    }
+    .test_content_nr_tt i {
+        margin-left: -25px;
+        width: 22px;
+        height: 22px;
+        line-height: 22px;
+        font-size: 12px;
+    }
+    .test_content_nr_tt b {
+        margin-right: -25px;
+        font-size: 16px;
+    }
+    .test_content_nr_main {
+        width: 92%;
+        padding: 5px 0;
+    }
+    .option {
+        line-height: 28px;
+        font-size: 13px;
+    }
+    .option input {
+        width: 16px;
+        height: 16px;
+        margin-top: 6px;
+    }
+    .option label {
+        font-size: 13px;
+    }
+    .test_time b {
+        font-size: 14px;
+    }
+
+    /* 题目内容字体调整 */
+    .test_content_nr_tt font {
+        font-size: 13px;
+    }
+    .ue {
+        font-size: 13px;
+    }
+
+    /* 调整页面底部间距 */
+    .foot {
+        height: 30px;
+    }
+
+    /* --- 管理员后台列表页面表格横向滚动 --- */
+    .x-body {
+        padding: 10px 5px;
+        overflow-x: hidden;
+    }
+    .x-nav {
+        padding: 0 10px;
+        font-size: 12px;
+    }
+
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin-bottom: 10px;
+    }
+    .tablelist {
+        min-width: 700px;
+        font-size: 12px;
+    }
+    .tablelist th {
+        font-size: 12px;
+        height: 30px;
+        line-height: 30px;
+        padding: 0 5px;
+        white-space: nowrap;
+    }
+    .tablelist td {
+        font-size: 12px;
+        line-height: 28px;
+        padding: 0 5px;
+        white-space: nowrap;
+    }
+
+    /* 工具栏 */
+    .tools {
+        height: auto;
+        margin-bottom: 5px;
+    }
+    .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    .toolbar li {
+        height: 28px;
+        line-height: 28px;
+        font-size: 12px;
+        padding: 0 5px;
+        margin-right: 0;
+    }
+    .toolbar li span {
+        margin-left: 5px;
+        margin-right: 3px;
+    }
+    .toolbar li span img {
+        width: 14px;
+        height: 14px;
+    }
+
+    /* 分页 */
+    .turnPage {
+        font-size: 11px;
+        text-align: center;
+        float: none !important;
+        padding: 5px;
+    }
+    .turnPage a {
+        font-size: 11px;
+        padding: 2px 6px;
+    }
+    .turnPage span {
+        display: block;
+        margin-right: 0 !important;
+        margin-bottom: 5px;
+    }
+
+    /* --- 首页卡片 (index.jsp) --- */
+    .content {
+        padding: 10px;
+    }
+    .heading {
+        font-size: 1.2rem;
+        margin-left: 0.5rem;
+    }
+    .description {
+        margin-left: 0.5rem;
+        font-size: 0.85rem;
+    }
+    .card {
+        width: 85% !important;
+        min-width: 280px;
+        height: 280px;
+        min-height: 280px;
+        margin: 0.5rem;
+    }
+    .front {
+        font-size: 1.2rem;
+        padding: 1rem;
+    }
+    .button {
+        padding: 0.4em 0.8em;
+        font-size: 14px;
+    }
+
+    /* --- 面包屑导航 --- */
+    .layui-breadcrumb {
+        font-size: 12px;
+    }
+
+    /* --- 图表容器 --- */
+    .chart-box,
+    .layui-layer {
+        width: 100% !important;
+        overflow: hidden;
+    }
+
+    /* --- 分页控件 --- */
+    .page {
+        height: auto;
+        text-align: center;
+    }
+    .pagelist {
+        height: auto;
+        line-height: 40px;
+        text-align: center;
+    }
+}
+
+/* ============================================
+   平板端适配 (769px - 1024px)
+   ============================================ */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+
+    /* --- 登录页面 --- */
+    .loginbox {
+        width: 80% !important;
+        max-width: 550px;
+    }
+    .loginbox ul {
+        margin-left: 120px;
+    }
+
+    /* --- 头部栏 --- */
+    .head .headL {
+        width: 300px;
+    }
+
+    /* --- 左侧菜单 --- */
+    .container {
+        width: 200px;
+    }
+    .leftsidebar_box {
+        width: 200px;
+    }
+
+    /* --- 答题页面 --- */
+    .test_main {
+        width: 100% !important;
+    }
+    .nr_left {
+        width: 68% !important;
+    }
+    .nr_right {
+        width: 30% !important;
+    }
+    .rt_nr1 {
+        width: 240px !important;
+    }
+    .rt_content {
+        width: 280px !important;
+    }
+    .test_title {
+        width: 68% !important;
+    }
+
+    /* --- 首页卡片 --- */
+    .card {
+        width: calc(50% - 2rem) !important;
+        height: 350px;
+        min-height: 350px;
+    }
+
+    /* --- 管理后台表格 --- */
+    .tablelist {
+        font-size: 13px;
+    }
+    .tablelist th,
+    .tablelist td {
+        padding: 0 8px;
+    }
+
+    /* --- 图表自适应 --- */
+    .echarts-container,
+    [class*="chart"] {
+        width: 100% !important;
+    }
+}
+
+/* ============================================
+   大屏幕优化 (>= 1200px)
+   ============================================ */
+@media screen and (min-width: 1200px) {
+
+    /* 汉堡菜单按钮隐藏 */
+    .mobile-menu-btn {
+        display: none !important;
+    }
+
+    /* 遮罩层隐藏 */
+    .mobile-overlay {
+        display: none !important;
+    }
+}
